@@ -28,6 +28,9 @@ details{margin:3px 0}summary{cursor:pointer;font-weight:600;font-size:12.5px}
 svg text{font-size:10px;fill:#556}
 #pop{position:fixed;display:none;z-index:50;background:#fff;border:1px solid #6b7785;border-radius:6px;padding:10px 12px;max-width:430px;font-size:12px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 #pop b{display:block;margin-bottom:3px}
+/* phones: the panel goes under the map, so the map gets the full width */
+@media(max-width:700px){#wrap{display:block;height:auto;min-height:0}#mapbox{height:300px;overflow:hidden}
+#panel{width:auto;max-width:none;overflow:visible;border:0;border-top:1px solid #d8dee6}#top select{max-width:calc(100vw - 24px)}#yr{width:60vw}#panel svg{max-width:100%;height:auto}}
 </style><style id="sra-look">body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;color:#14202e}button,input,select,textarea{font-family:inherit}a{color:#1a5fb4}h1{font-size:21px}:where(button,select,input[type=text],input[type=number],input[type=search]){border:1px solid #c5cfda;border-radius:6px;padding:5px 9px;background:#fff;color:#14202e}:where(button){cursor:pointer}:where(#top){background:#f3f5f8;border-bottom:1px solid #d8dee6}.in-shell .sra-home{display:none}</style><script>if(window.parent!==window)document.documentElement.classList.add("in-shell")</script><meta name="description" content="How the combatants of 1904-1950 financed their wars and what it did to public debt, with JST fiscal series, a role map and sourced financing figures."><link rel="canonical" href="https://gronkgeopolitics87.github.io/wars-atlas/war-finance-1904-1950.html"><script async src="https://www.googletagmanager.com/gtag/js?id=G-1PHGRN6TH4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});gtag("js",new Date());gtag("config","G-1PHGRN6TH4");</script></head><body>
 <div id="top">
  <label><span data-t>War</span> <select id="war"></select></label>
@@ -3819,7 +3822,7 @@ function svgChart(lines,W,H){
   if(!any) return '<p class="muted">'+esc(T('No JST series for this country.'))+'</p>';
   if(mx===mn) mx=mn+1; var L=34, R=6, Tp=6, B=16;
   function X(y){ return L+(y-lo)/(hi-lo)*(W-L-R); } function Yp(v){ return Tp+(1-(v-mn)/(mx-mn))*(H-Tp-B); }
-  var s='<svg width="'+W+'" height="'+H+'" role="img">';
+  var s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img">';
   s+='<rect x="'+X(Math.max(w.onset,lo))+'" y="'+Tp+'" width="'+(X(Math.min(w.end,hi))-X(Math.max(w.onset,lo)))+'" height="'+(H-Tp-B)+'" fill="#f3d9d6" opacity="0.7"/>';
   if(mn<0&&mx>0) s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Yp(0)+'" y2="'+Yp(0)+'" stroke="#bbb"/>';
   lines.forEach(function(l){ var seg=[]; function flush(){ if(seg.length>1) s+='<polyline fill="none" stroke="'+l.color+'" stroke-width="'+(l.w||1.6)+'"'+(l.dash?' stroke-dasharray="4 3"':'')+' points="'+seg.join(' ')+'"/>'; else if(seg.length===1){ var q=seg[0].split(','); s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.8" fill="'+l.color+'"/>'; } seg=[]; }
